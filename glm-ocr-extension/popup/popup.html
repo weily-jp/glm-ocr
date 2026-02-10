@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../styles/variables.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <div class="popup">
+    <div class="popup-header">
+      <h1>Ocular Snap</h1>
+      <div class="language-selector">
+        <select id="languageSelect">
+          <option value="zh-TW">繁體中文</option>
+          <option value="zh-CN">简体中文</option>
+          <option value="en">English</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 模式切換標籤 -->
+    <div class="mode-tabs">
+      <button class="tab active" data-mode="selection">
+        <span class="tab-icon">🖱️</span>
+        <span data-i18n="popup.modes.selection">框選辨識</span>
+      </button>
+      <button class="tab" data-mode="upload">
+        <span class="tab-icon">📤</span>
+        <span data-i18n="popup.modes.upload">上傳辨識</span>
+      </button>
+    </div>
+
+    <!-- 模式 1: 框選辨識（現有功能） -->
+    <div id="selectionMode" class="mode-content active">
+      <p class="subtitle" id="subtitle">框選辨識 · 一鍵複製</p>
+      <div id="status" class="status checking">檢查後端連線中…</div>
+      <button id="startBtn" class="start-btn" disabled>開始框選辨識</button>
+      <div class="shortcut" id="shortcutHint"></div>
+    </div>
+
+    <!-- 模式 2: 上傳辨識（新功能） -->
+    <div id="uploadMode" class="mode-content hidden">
+      <!-- 狀態 A: 上傳區域（初始狀態） -->
+      <div class="upload-area" id="uploadArea">
+        <div class="upload-icon">📤</div>
+        <div class="upload-text" data-i18n="upload.dropzone.text">
+          拖拽圖片或點擊上傳
+        </div>
+        <div class="upload-hint" data-i18n="upload.dropzone.hint">
+          支援貼上剪貼簿圖片（Cmd+V）
+        </div>
+        <input type="file" id="fileInput" accept="image/*" hidden>
+      </div>
+
+      <!-- 狀態 B: 預覽區域（圖片上傳後） -->
+      <div class="preview-area hidden" id="previewArea">
+        <div class="preview-image-wrapper">
+          <img id="previewImage" src="" alt="預覽">
+        </div>
+        <div class="ocr-mode-selector">
+          <div class="mode-options">
+            <button class="mode-option active" data-mode="ocr" data-i18n="modeToolbar.general">一般</button>
+            <button class="mode-option" data-mode="table" data-i18n="modeToolbar.table">表格</button>
+            <button class="mode-option" data-mode="code" data-i18n="modeToolbar.code">程式碼</button>
+            <button class="mode-option" data-mode="math" data-i18n="modeToolbar.math">公式</button>
+          </div>
+        </div>
+        <div class="preview-actions">
+          <button class="btn-secondary" id="resetBtn" data-i18n="upload.preview.reset">
+            重選
+          </button>
+          <button class="btn-primary" id="recognizeBtn" data-i18n="upload.preview.recognize">
+            開始辨識
+          </button>
+        </div>
+      </div>
+
+      <!-- 狀態 C: 辨識中 -->
+      <div class="recognizing-state hidden" id="recognizingState">
+        <div class="spinner"></div>
+        <div class="recognizing-text" data-i18n="upload.recognizing">辨識中…</div>
+      </div>
+
+      <!-- 狀態 D: 辨識完成 -->
+      <div class="result-state hidden" id="resultState">
+        <div class="result-icon">✓</div>
+        <div class="result-text" data-i18n="upload.success">
+          辨識完成並已複製到剪貼簿
+        </div>
+        <button class="btn-link" id="viewDetailsBtn" data-i18n="upload.viewDetails">
+          查看詳情
+        </button>
+      </div>
+    </div>
+  </div>
+  <script src="../utils/api.js"></script>
+  <script src="popup.js"></script>
+</body>
+
+</html>

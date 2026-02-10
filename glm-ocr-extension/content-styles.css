@@ -1,0 +1,450 @@
+/* 框選 overlay */
+#glm-ocr-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  cursor: crosshair;
+  background: rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(2px);
+  /* Subtle blur for focus */
+}
+
+/* 框選區域 */
+#glm-ocr-selection {
+  position: fixed;
+  border: 2px solid var(--primary-color);
+  background: rgba(99, 102, 241, 0.1);
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.4);
+  z-index: 2147483647;
+  border-radius: var(--radius-sm);
+  pointer-events: none;
+  animation: selectionPulse 2s infinite;
+}
+
+@keyframes selectionPulse {
+  0% {
+    border-color: var(--primary-color);
+  }
+
+  50% {
+    border-color: var(--secondary-color);
+  }
+
+  100% {
+    border-color: var(--primary-color);
+  }
+}
+
+/* 側邊欄 */
+#glm-ocr-sidebar {
+  position: fixed;
+  top: var(--spacing-md);
+  right: calc(var(--spacing-md) * -1 - 420px);
+  /* Start off-screen */
+  width: 400px;
+  max-width: 90vw;
+  height: calc(100vh - var(--spacing-md) * 2);
+  /* Floating effect */
+  z-index: 2147483646;
+
+  /* Glassmorphism */
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+
+  transition: right var(--transition-spring);
+  font-family: var(--font-family);
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  color: var(--text-primary);
+}
+
+#glm-ocr-sidebar.open {
+  right: var(--spacing-md);
+  /* Floating margin */
+}
+
+/* 平板尺寸（768px 以下） */
+@media (max-width: 768px) {
+  #glm-ocr-sidebar {
+    width: 100vw;
+    right: -100vw;
+    top: 0;
+    height: 100vh;
+    border-radius: 0;
+    border: none;
+  }
+
+  #glm-ocr-sidebar.open {
+    right: 0;
+  }
+}
+
+/* 側邊欄 header */
+.glm-sidebar-header {
+  padding: var(--spacing-lg);
+  /* background: var(--surface-gradient); */
+  background: rgba(255, 255, 255, 0.5);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.glm-sidebar-header h2 {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.glm-sidebar-close {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.glm-sidebar-close:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--text-primary);
+}
+
+/* 內容區 */
+.glm-sidebar-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--spacing-lg);
+
+  /* Proper scrollbar padding */
+  scrollbar-gutter: stable;
+}
+
+/* 結果卡片 */
+.glm-result-card {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+  position: relative;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.glm-result-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+}
+
+/* 錯誤卡片樣式 */
+.glm-result-card.glm-result-error {
+  background: #FEF2F2;
+  border-color: #FECACA;
+  border-left: 4px solid var(--error-color);
+}
+
+.glm-result-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: var(--spacing-sm);
+}
+
+.glm-error-icon {
+  font-size: 18px;
+  color: var(--error-color);
+}
+
+.glm-error-label {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--error-color);
+}
+
+.glm-result-card .glm-result-text {
+  white-space: pre-wrap;
+  font-size: var(--font-size-md);
+  line-height: 1.6;
+  color: var(--text-primary);
+  margin: 0 0 var(--spacing-md) 0;
+  max-height: 400px;
+  overflow-y: auto;
+  word-break: break-word;
+}
+
+/* Custom Scrollbar for text area */
+.glm-result-card .glm-result-text::-webkit-scrollbar {
+  width: 4px;
+}
+
+.glm-result-card .glm-result-text::-webkit-scrollbar-thumb {
+  background-color: #E2E8F0;
+  border-radius: 4px;
+}
+
+.glm-result-card .glm-result-text::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.glm-result-card .glm-result-time {
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* 複製按鈕 */
+.glm-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: var(--primary-gradient);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: 0 2px 4px rgba(99, 102, 241, 0.2);
+}
+
+.glm-copy-btn:hover {
+  box-shadow: 0 4px 8px rgba(99, 102, 241, 0.3);
+  transform: translateY(-1px);
+}
+
+.glm-copy-btn:active {
+  transform: translateY(0);
+}
+
+.glm-copy-btn.copied {
+  background: var(--success-color);
+  box-shadow: none;
+}
+
+/* Loading 動畫 */
+.glm-loading {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  color: var(--primary-color);
+  background: #fff;
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.glm-loading-spinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid #E2E8F0;
+  border-top-color: var(--primary-color);
+  border-radius: 50%;
+  animation: glm-spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes glm-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.glm-loading-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.glm-loading-text {
+  font-weight: 600;
+  font-size: var(--font-size-md);
+  color: var(--text-primary);
+}
+
+.glm-loading-timeout {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+/* 空狀態 */
+.glm-empty {
+  text-align: center;
+  padding: var(--spacing-xl) 0;
+  color: var(--text-secondary);
+}
+
+.glm-empty-icon {
+  font-size: 48px;
+  margin-bottom: var(--spacing-md);
+  opacity: 0.5;
+  filter: grayscale(1);
+}
+
+/* 手動複製提示框 */
+.glm-copy-tooltip {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 8px;
+  background: #fff;
+  border: 1px solid #FCD34D;
+  border-radius: var(--radius-sm);
+  padding: var(--spacing-md);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+  animation: glm-tooltip-fadein 0.2s ease-out;
+}
+
+@keyframes glm-tooltip-fadein {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.glm-copy-tooltip-header {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: #D97706;
+  margin-bottom: 4px;
+}
+
+.glm-copy-tooltip-textarea {
+  width: 100%;
+  min-height: 60px;
+  padding: 8px;
+  border: 1px solid #E2E8F0;
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: inherit;
+  resize: vertical;
+  margin-bottom: 4px;
+}
+
+.glm-copy-tooltip-hint {
+  font-size: 10px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* 浮動模式工具列 */
+.glm-mode-toolbar {
+  position: fixed;
+  z-index: 2147483647;
+  display: flex;
+  gap: 4px;
+  padding: 6px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: var(--radius-md);
+  animation: slideUp 0.2s ease-out;
+  font-family: var(--font-family);
+}
+
+.glm-mode-btn {
+  padding: 6px 14px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.glm-mode-btn:hover {
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--text-primary);
+  border-color: var(--primary-color);
+}
+
+.glm-mode-btn.active {
+  background: var(--primary-gradient);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 2px 4px rgba(99, 102, 241, 0.2);
+}
+
+/* 多複製按鈕容器 */
+.glm-copy-buttons {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* 表格模式視覺化渲染 */
+.glm-table-view {
+  white-space: normal;
+}
+
+.glm-table-view table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+  margin-bottom: 12px;
+}
+
+.glm-table-view table:last-child {
+  margin-bottom: 0;
+}
+
+.glm-table-view th,
+.glm-table-view td {
+  padding: 8px 12px;
+  border: 1px solid #E2E8F0;
+  text-align: left;
+}
+
+.glm-table-view th {
+  background: rgba(99, 102, 241, 0.08);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.glm-table-view tr:nth-child(even) {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.glm-table-view tr:hover {
+  background: rgba(99, 102, 241, 0.04);
+}

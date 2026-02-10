@@ -1,0 +1,100 @@
+{
+  "extensionName": "Ocular Snap - AI Text Recognition",
+  "languages": {
+    "zh-TW": "繁體中文",
+    "zh-CN": "简体中文",
+    "en": "English",
+    "ja": "日本語",
+    "ko": "한국어"
+  },
+  "sidebar": {
+    "title": "Ocular Snap Results",
+    "close": "Close",
+    "empty": {
+      "icon": "🔍",
+      "text": "Select an area to start recognition"
+    }
+  },
+  "loading": {
+    "text": "Recognizing…",
+    "timeout": "Will auto-cancel after 30 seconds"
+  },
+  "result": {
+    "copyButton": "📋 Copy",
+    "copied": "✓ Copied!",
+    "errorLabel": "Recognition Failed",
+    "copyMarkdown": "📋 Copy Markdown",
+    "copyHtml": "📋 Copy HTML",
+    "copyCode": "📋 Copy Code",
+    "copyLatex": "📋 Copy LaTeX"
+  },
+  "modeToolbar": {
+    "general": "General",
+    "table": "Table",
+    "code": "Code",
+    "math": "Math"
+  },
+  "copy": {
+    "manualPrompt": {
+      "header": "⚠️ Auto-copy Failed",
+      "hint": "Please manually select and copy the text (Ctrl+C / Cmd+C)"
+    }
+  },
+  "errors": {
+    "captureFailedTitle": "Capture Failed",
+    "captureFailed": "Unable to capture screen, please try again",
+    "networkError": "Network connection failed, please check if backend service is running",
+    "timeout": "Recognition timeout (30s), backend may be busy, please try again later",
+    "serverError": "Server error, please try again later",
+    "imageProcessingError": "Image processing failed",
+    "unknownError": "Unknown error"
+  },
+  "popup": {
+    "title": "Ocular Snap Settings",
+    "subtitle": "Select & Recognize",
+    "languageLabel": "Interface Language",
+    "startButton": "Start Recognition",
+    "settingsTitle": "Settings",
+    "aboutTitle": "About",
+    "version": "Version",
+    "status": {
+      "checking": "Checking backend connection…",
+      "online": "✓ z.ai API connected, service ready",
+      "zaiUnavailable": "z.ai API not connected (please check API Key)",
+      "offline": "Cannot connect to backend (please check if Flask is running)"
+    },
+    "shortcuts": {
+      "title": "Keyboard Shortcuts",
+      "start": "Start Recognition"
+    },
+    "modes": {
+      "selection": "Select Area",
+      "upload": "Upload Image"
+    }
+  },
+  "upload": {
+    "dropzone": {
+      "text": "Drag & drop or click to upload",
+      "hint": "Supports pasting from clipboard (Cmd+V / Ctrl+V)"
+    },
+    "preview": {
+      "reset": "Reset",
+      "recognize": "Start Recognition"
+    },
+    "recognizing": "Recognizing…",
+    "success": "Recognition complete and copied to clipboard",
+    "viewDetails": "View Details",
+    "error": {
+      "invalidType": "Please upload an image file (PNG, JPG, WEBP, etc.)",
+      "fileTooLarge": "File size exceeds 10MB, please choose a smaller image",
+      "readFailed": "Failed to read file, please try again",
+      "recognitionFailed": "Recognition failed, please check if the image is clear or try again"
+    }
+  },
+  "prompts": {
+    "ocr": "Please perform OCR on this image. Extract all visible text accurately, preserving the original layout and language.",
+    "table": "OCR this image. Output ONLY a Markdown table. You MUST use | to separate columns.\n\nExample output format:\n| Name | Age | City |\n|---|---|---|\n| Alice | 30 | Taipei |\n\nDo NOT output plain text. Do NOT add explanation.",
+    "code": "Please recognize the code in this image, preserving indentation and formatting. If you can identify the programming language, please note it.",
+    "math": "Please recognize the mathematical formulas in this image and output in LaTeX format."
+  }
+}

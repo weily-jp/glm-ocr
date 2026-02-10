@@ -1,0 +1,100 @@
+{
+  "extensionName": "Ocular Snap - AI文字認識",
+  "languages": {
+    "zh-TW": "繁體中文",
+    "zh-CN": "简体中文",
+    "en": "English",
+    "ja": "日本語",
+    "ko": "한국어"
+  },
+  "sidebar": {
+    "title": "Ocular Snap 認識結果",
+    "close": "閉じる",
+    "empty": {
+      "icon": "🔍",
+      "text": "領域を選択して認識を開始"
+    }
+  },
+  "loading": {
+    "text": "認識中…",
+    "timeout": "30秒を超えると自動キャンセルされます"
+  },
+  "result": {
+    "copyButton": "📋 コピー",
+    "copied": "✓ コピーしました！",
+    "errorLabel": "認識失敗",
+    "copyMarkdown": "📋 Markdownをコピー",
+    "copyHtml": "📋 HTMLをコピー",
+    "copyCode": "📋 コードをコピー",
+    "copyLatex": "📋 LaTeXをコピー"
+  },
+  "modeToolbar": {
+    "general": "一般",
+    "table": "表",
+    "code": "コード",
+    "math": "数式"
+  },
+  "copy": {
+    "manualPrompt": {
+      "header": "⚠️ 自動コピー失敗",
+      "hint": "手動でテキストを選択してコピーしてください（Ctrl+C / Cmd+C）"
+    }
+  },
+  "errors": {
+    "captureFailedTitle": "スクリーンショット失敗",
+    "captureFailed": "画面をキャプチャできませんでした、もう一度お試しください",
+    "networkError": "ネットワーク接続に失敗しました、バックエンドサービスが起動しているか確認してください",
+    "timeout": "認識タイムアウト（30秒）、バックエンドが混雑している可能性があります、後でもう一度お試しください",
+    "serverError": "サーバーエラー、後でもう一度お試しください",
+    "imageProcessingError": "画像処理に失敗しました",
+    "unknownError": "不明なエラー"
+  },
+  "popup": {
+    "title": "Ocular Snap 設定",
+    "subtitle": "選択して認識",
+    "languageLabel": "インターフェース言語",
+    "startButton": "認識開始",
+    "settingsTitle": "設定",
+    "aboutTitle": "について",
+    "version": "バージョン",
+    "status": {
+      "checking": "バックエンド接続を確認中…",
+      "online": "✓ z.ai API 接続済み、サービス準備完了",
+      "zaiUnavailable": "z.ai API 未接続（API Keyを確認してください）",
+      "offline": "バックエンドに接続できません（Flaskが起動しているか確認してください）"
+    },
+    "shortcuts": {
+      "title": "ショートカットキー",
+      "start": "認識開始"
+    },
+    "modes": {
+      "selection": "領域選択",
+      "upload": "画像アップロード"
+    }
+  },
+  "upload": {
+    "dropzone": {
+      "text": "画像をドラッグ&ドロップまたはクリックしてアップロード",
+      "hint": "クリップボードから貼り付けもサポート（Cmd+V / Ctrl+V）"
+    },
+    "preview": {
+      "reset": "再選択",
+      "recognize": "認識開始"
+    },
+    "recognizing": "認識中…",
+    "success": "認識完了、クリップボードにコピーしました",
+    "viewDetails": "詳細を表示",
+    "error": {
+      "invalidType": "画像ファイルをアップロードしてください（PNG、JPG、WEBP等）",
+      "fileTooLarge": "ファイルサイズが10MBを超えています、より小さい画像を選択してください",
+      "readFailed": "ファイルの読み取りに失敗しました、もう一度お試しください",
+      "recognitionFailed": "認識に失敗しました、画像が鮮明か確認するか、もう一度お試しください"
+    }
+  },
+  "prompts": {
+    "ocr": "この画像に対してOCR認識を行ってください。すべての可視テキストを正確に抽出し、元のレイアウトと言語を保持してください。",
+    "table": "OCR this image. Output ONLY a Markdown table. You MUST use | to separate columns.\n\nExample output format:\n| Name | Age | City |\n|---|---|---|\n| Alice | 30 | Taipei |\n\nDo NOT output plain text. Do NOT add explanation.",
+    "code": "この画像内のコードを認識し、インデントと形式を保持してください。プログラミング言語を識別できる場合は、注記してください。",
+    "math": "この画像内の数式を認識し、LaTeX形式で出力してください。"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "extensionName": "Ocular Snap - AI 文字识别",
+  "languages": {
+    "zh-TW": "繁體中文",
+    "zh-CN": "简体中文",
+    "en": "English",
+    "ja": "日本語",
+    "ko": "한국어"
+  },
+  "sidebar": {
+    "title": "Ocular Snap 识别结果",
+    "close": "关闭",
+    "empty": {
+      "icon": "🔍",
+      "text": "框选区域后即可开始识别"
+    }
+  },
+  "loading": {
+    "text": "识别中…",
+    "timeout": "若超过 30 秒将自动取消"
+  },
+  "result": {
+    "copyButton": "📋 复制",
+    "copied": "✓ 已复制！",
+    "errorLabel": "识别失败",
+    "copyMarkdown": "📋 复制 Markdown",
+    "copyHtml": "📋 复制 HTML",
+    "copyCode": "📋 复制代码",
+    "copyLatex": "📋 复制 LaTeX"
+  },
+  "modeToolbar": {
+    "general": "常规",
+    "table": "表格",
+    "code": "代码",
+    "math": "公式"
+  },
+  "copy": {
+    "manualPrompt": {
+      "header": "⚠️ 自动复制失败",
+      "hint": "请手动选取并复制文字（Ctrl+C / Cmd+C）"
+    }
+  },
+  "errors": {
+    "captureFailedTitle": "截图失败",
+    "captureFailed": "无法截取屏幕画面，请重试",
+    "networkError": "网络连接失败，请检查后端服务是否启动",
+    "timeout": "识别超时（30秒），后端可能繁忙，请稍后重试",
+    "serverError": "服务器错误，请稍后再试",
+    "imageProcessingError": "图片处理失败",
+    "unknownError": "未知错误"
+  },
+  "popup": {
+    "title": "Ocular Snap 设置",
+    "subtitle": "框选识别 · 一键复制",
+    "languageLabel": "界面语言",
+    "startButton": "开始识别",
+    "settingsTitle": "设置",
+    "aboutTitle": "关于",
+    "version": "版本",
+    "status": {
+      "checking": "检查后端连接中…",
+      "online": "✓ z.ai API 已连接，服务就绪",
+      "zaiUnavailable": "z.ai API 未连接（请检查 API Key）",
+      "offline": "无法连接后端（请确认 Flask 已启动）"
+    },
+    "shortcuts": {
+      "title": "快捷键",
+      "start": "开始识别"
+    },
+    "modes": {
+      "selection": "框选识别",
+      "upload": "上传识别"
+    }
+  },
+  "upload": {
+    "dropzone": {
+      "text": "拖拽图片或点击上传",
+      "hint": "支持粘贴剪贴板图片（Cmd+V / Ctrl+V）"
+    },
+    "preview": {
+      "reset": "重选",
+      "recognize": "开始识别"
+    },
+    "recognizing": "识别中…",
+    "success": "识别完成并已复制到剪贴板",
+    "viewDetails": "查看详情",
+    "error": {
+      "invalidType": "请上传图片文件（支持 PNG、JPG、WEBP 等格式）",
+      "fileTooLarge": "文件大小超过 10MB，请选择较小的图片",
+      "readFailed": "读取文件失败，请重试",
+      "recognitionFailed": "识别失败，请检查图片是否清晰或重试"
+    }
+  },
+  "prompts": {
+    "ocr": "请对此图片进行 OCR 识别。精确提取所有可见文字，保留原始排版和语言。",
+    "table": "OCR this image. Output ONLY a Markdown table. You MUST use | to separate columns.\n\nExample output format:\n| Name | Age | City |\n|---|---|---|\n| Alice | 30 | Taipei |\n\nDo NOT output plain text. Do NOT add explanation.",
+    "code": "请识别此图片中的代码，保留缩进和格式。如果能识别编程语言，请注明。",
+    "math": "请识别此图片中的数学公式，使用 LaTeX 格式输出。"
+  }
+}

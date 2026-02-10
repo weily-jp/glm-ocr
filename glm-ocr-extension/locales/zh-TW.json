@@ -1,0 +1,100 @@
+{
+  "extensionName": "Ocular Snap - AI 文字辨識",
+  "languages": {
+    "zh-TW": "繁體中文",
+    "zh-CN": "简体中文",
+    "en": "English",
+    "ja": "日本語",
+    "ko": "한국어"
+  },
+  "sidebar": {
+    "title": "Ocular Snap 辨識結果",
+    "close": "關閉",
+    "empty": {
+      "icon": "🔍",
+      "text": "框選區域後即可開始辨識"
+    }
+  },
+  "loading": {
+    "text": "辨識中…",
+    "timeout": "若超過 30 秒將自動取消"
+  },
+  "result": {
+    "copyButton": "📋 複製",
+    "copied": "✓ 已複製！",
+    "errorLabel": "辨識失敗",
+    "copyMarkdown": "📋 複製 Markdown",
+    "copyHtml": "📋 複製 HTML",
+    "copyCode": "📋 複製程式碼",
+    "copyLatex": "📋 複製 LaTeX"
+  },
+  "modeToolbar": {
+    "general": "一般",
+    "table": "表格",
+    "code": "程式碼",
+    "math": "公式"
+  },
+  "copy": {
+    "manualPrompt": {
+      "header": "⚠️ 自動複製失敗",
+      "hint": "請手動選取並複製文字（Ctrl+C / Cmd+C）"
+    }
+  },
+  "errors": {
+    "captureFailedTitle": "截圖失敗",
+    "captureFailed": "無法截取螢幕畫面，請重試",
+    "networkError": "網絡連線失敗，請檢查後端服務是否啟動",
+    "timeout": "辨識超時（30秒），後端可能繁忙，請稍後重試",
+    "serverError": "伺服器錯誤，請稍後再試",
+    "imageProcessingError": "圖片處理失敗",
+    "unknownError": "未知錯誤"
+  },
+  "popup": {
+    "title": "Ocular Snap 設定",
+    "subtitle": "框選辨識 · 一鍵複製",
+    "languageLabel": "介面語言",
+    "startButton": "開始辨識",
+    "settingsTitle": "設定",
+    "aboutTitle": "關於",
+    "version": "版本",
+    "status": {
+      "checking": "檢查後端連線中…",
+      "online": "✓ z.ai API 已連線，服務就緒",
+      "zaiUnavailable": "z.ai API 未連線（請檢查 API Key）",
+      "offline": "無法連線後端（請確認 Flask 已啟動）"
+    },
+    "shortcuts": {
+      "title": "快捷鍵",
+      "start": "開始辨識"
+    },
+    "modes": {
+      "selection": "框選辨識",
+      "upload": "上傳辨識"
+    }
+  },
+  "upload": {
+    "dropzone": {
+      "text": "拖拽圖片或點擊上傳",
+      "hint": "支援貼上剪貼簿圖片（Cmd+V / Ctrl+V）"
+    },
+    "preview": {
+      "reset": "重選",
+      "recognize": "開始辨識"
+    },
+    "recognizing": "辨識中…",
+    "success": "辨識完成並已複製到剪貼簿",
+    "viewDetails": "查看詳情",
+    "error": {
+      "invalidType": "請上傳圖片檔案（支援 PNG、JPG、WEBP 等格式）",
+      "fileTooLarge": "檔案大小超過 10MB，請選擇較小的圖片",
+      "readFailed": "讀取檔案失敗，請重試",
+      "recognitionFailed": "辨識失敗，請檢查圖片是否清晰或重試"
+    }
+  },
+  "prompts": {
+    "ocr": "請對此圖片進行 OCR 辨識。精確提取所有可見文字，保留原始排版和語言。",
+    "table": "OCR this image. Output ONLY a Markdown table. You MUST use | to separate columns.\n\nExample output format:\n| Name | Age | City |\n|---|---|---|\n| Alice | 30 | Taipei |\n\nDo NOT output plain text. Do NOT add explanation.",
+    "code": "請辨識此圖片中的程式碼，保留縮排和格式。如果能識別程式語言，請註明。",
+    "math": "請辨識此圖片中的數學公式，使用 LaTeX 格式輸出。"
+  }
+}

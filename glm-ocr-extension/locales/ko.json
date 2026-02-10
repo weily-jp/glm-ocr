@@ -1,0 +1,100 @@
+{
+  "extensionName": "Ocular Snap - AI 텍스트 인식",
+  "languages": {
+    "zh-TW": "繁體中文",
+    "zh-CN": "简体中文",
+    "en": "English",
+    "ja": "日本語",
+    "ko": "한국어"
+  },
+  "sidebar": {
+    "title": "Ocular Snap 인식 결과",
+    "close": "닫기",
+    "empty": {
+      "icon": "🔍",
+      "text": "영역을 선택하면 인식이 시작됩니다"
+    }
+  },
+  "loading": {
+    "text": "인식 중…",
+    "timeout": "30초가 지나면 자동으로 취소됩니다"
+  },
+  "result": {
+    "copyButton": "📋 복사",
+    "copied": "✓ 복사됨!",
+    "errorLabel": "인식 실패",
+    "copyMarkdown": "📋 Markdown 복사",
+    "copyHtml": "📋 HTML 복사",
+    "copyCode": "📋 코드 복사",
+    "copyLatex": "📋 LaTeX 복사"
+  },
+  "modeToolbar": {
+    "general": "일반",
+    "table": "표",
+    "code": "코드",
+    "math": "수식"
+  },
+  "copy": {
+    "manualPrompt": {
+      "header": "⚠️ 자동 복사 실패",
+      "hint": "텍스트를 수동으로 선택하여 복사하세요 (Ctrl+C / Cmd+C)"
+    }
+  },
+  "errors": {
+    "captureFailedTitle": "캡처 실패",
+    "captureFailed": "화면을 캡처할 수 없습니다. 다시 시도하세요",
+    "networkError": "네트워크 연결 실패. 백엔드 서비스가 실행 중인지 확인하세요",
+    "timeout": "인식 시간 초과(30초). 백엔드가 바쁠 수 있습니다. 나중에 다시 시도하세요",
+    "serverError": "서버 오류. 나중에 다시 시도하세요",
+    "imageProcessingError": "이미지 처리 실패",
+    "unknownError": "알 수 없는 오류"
+  },
+  "popup": {
+    "title": "Ocular Snap 설정",
+    "subtitle": "선택하여 인식",
+    "languageLabel": "인터페이스 언어",
+    "startButton": "인식 시작",
+    "settingsTitle": "설정",
+    "aboutTitle": "정보",
+    "version": "버전",
+    "status": {
+      "checking": "백엔드 연결 확인 중…",
+      "online": "✓ z.ai API 연결됨, 서비스 준비 완료",
+      "zaiUnavailable": "z.ai API 연결 안 됨 (API Key를 확인하세요)",
+      "offline": "백엔드에 연결할 수 없습니다 (Flask가 실행 중인지 확인하세요)"
+    },
+    "shortcuts": {
+      "title": "단축키",
+      "start": "인식 시작"
+    },
+    "modes": {
+      "selection": "영역 선택",
+      "upload": "이미지 업로드"
+    }
+  },
+  "upload": {
+    "dropzone": {
+      "text": "이미지를 드래그하거나 클릭하여 업로드",
+      "hint": "클립보드에서 붙여넣기도 지원 (Cmd+V / Ctrl+V)"
+    },
+    "preview": {
+      "reset": "다시 선택",
+      "recognize": "인식 시작"
+    },
+    "recognizing": "인식 중…",
+    "success": "인식 완료 및 클립보드에 복사됨",
+    "viewDetails": "세부정보 보기",
+    "error": {
+      "invalidType": "이미지 파일을 업로드하세요 (PNG, JPG, WEBP 등)",
+      "fileTooLarge": "파일 크기가 10MB를 초과합니다. 더 작은 이미지를 선택하세요",
+      "readFailed": "파일 읽기 실패, 다시 시도하세요",
+      "recognitionFailed": "인식 실패, 이미지가 선명한지 확인하거나 다시 시도하세요"
+    }
+  },
+  "prompts": {
+    "ocr": "이 이미지에 대해 OCR 인식을 수행하세요. 모든 가시적인 텍스트를 정확하게 추출하고 원래 레이아웃과 언어를 유지하세요.",
+    "table": "OCR this image. Output ONLY a Markdown table. You MUST use | to separate columns.\n\nExample output format:\n| Name | Age | City |\n|---|---|---|\n| Alice | 30 | Taipei |\n\nDo NOT output plain text. Do NOT add explanation.",
+    "code": "이 이미지의 코드를 인식하고 들여쓰기와 형식을 유지하세요. 프로그래밍 언어를 식별할 수 있으면 명시하세요.",
+    "math": "이 이미지의 수학 공식을 인식하고 LaTeX 형식으로 출력하세요."
+  }
+}

@@ -39,11 +39,7 @@ function updateUITexts() {
   subtitleEl.textContent = i18n.t('popup.subtitle');
 
   // 更新按鈕文字
-  if (startBtn.disabled) {
-    startBtn.textContent = i18n.t('popup.startButton') || '開始框選辨識';
-  } else {
-    startBtn.textContent = i18n.t('popup.startButton') || '開始框選辨識';
-  }
+  startBtn.textContent = i18n.t('popup.startButton') || '開始框選辨識';
 
   // 更新快捷鍵提示
   const isMac = navigator.platform.toUpperCase().indexOf("MAC") >= 0;
@@ -62,7 +58,6 @@ function updateUITexts() {
   // 更新上傳提示文字
   const uploadHintEl = uploadArea.querySelector('.upload-hint');
   if (uploadHintEl) {
-    const isMac = navigator.platform.toUpperCase().indexOf("MAC") >= 0;
     const hintText = i18n.t('upload.dropzone.hint') || '支援貼上剪貼簿圖片';
     uploadHintEl.textContent = hintText;
   }
@@ -451,13 +446,17 @@ async function startUploadRecognition() {
     const copied = await copyToClipboard(result.text);
 
     // 儲存結果到 storage
+    const storageData = {
+      text: result.text,
+      mode: selectedMode,
+      timestamp: Date.now(),
+      copied: copied
+    };
+    if (result.tables && result.tables.length > 0) {
+      storageData.tables = result.tables;
+    }
     await chrome.storage.local.set({
-      lastUploadRecognitionResult: {
-        text: result.text,
-        mode: selectedMode,
-        timestamp: Date.now(),
-        copied: copied
-      }
+      lastUploadRecognitionResult: storageData
     });
 
     // 切換到完成狀態

@@ -50,8 +50,8 @@
       const result = await chrome.storage.local.get(['lastUploadRecognitionResult']);
       if (result.lastUploadRecognitionResult) {
         ensureSidebar();
-        const { text, mode } = result.lastUploadRecognitionResult;
-        addResult(text, false, mode || 'ocr');
+        const { text, mode, tables } = result.lastUploadRecognitionResult;
+        addResult(text, false, mode || 'ocr', tables);
       }
     } catch (error) {
       console.error('Failed to show upload result:', error);
@@ -229,7 +229,7 @@
       const prompt = i18n ? i18n.getPrompt(mode) : undefined;
       const result = await OCR_API.recognize(dataUrl, prompt, mode);
       if (result.error) throw new Error(result.error);
-      addResult(result.text, false, mode);
+      addResult(result.text, false, mode, result.tables);
     } catch (err) {
       addResult(err.message, true);
     }
@@ -267,6 +267,7 @@
   }
 
   function removeOverlay() {
+    isSelecting = false;
     if (overlay) { overlay.remove(); overlay = null; }
     if (selectionBox) { selectionBox.remove(); selectionBox = null; }
     document.removeEventListener("keydown", onEscape);
@@ -280,16 +281,20 @@
     sidebar.id = "glm-ocr-sidebar";
     sidebar.innerHTML = `
       <div class="glm-sidebar-header">
-        <h2>${i18n ? i18n.t('sidebar.title') : 'Ocular Snap 辨識結果'}</h2>
+        <h2></h2>
         <button class="glm-sidebar-close">&times;</button>
       </div>
       <div class="glm-sidebar-body">
         <div class="glm-empty">
-          <div class="glm-empty-icon">${i18n ? i18n.t('sidebar.empty.icon') : '🔍'}</div>
-          <div>${i18n ? i18n.t('sidebar.empty.text') : '框選區域後即可開始辨識'}</div>
+          <div class="glm-empty-icon"></div>
+          <div></div>
         </div>
       </div>
     `;
+    // 用 textContent 設定 i18n 文字，避免 XSS
+    sidebar.querySelector('.glm-sidebar-header h2').textContent = i18n ? i18n.t('sidebar.title') : 'Ocular Snap 辨識結果';
+    sidebar.querySelector('.glm-empty-icon').textContent = i18n ? i18n.t('sidebar.empty.icon') : '🔍';
+    sidebar.querySelector('.glm-empty > div:last-child').textContent = i18n ? i18n.t('sidebar.empty.text') : '框選區域後即可開始辨識';
     document.body.appendChild(sidebar);
     sidebar.querySelector(".glm-sidebar-close").addEventListener("click", () => {
       sidebar.classList.remove("open");
@@ -312,6 +317,34 @@
       </div>
     `;
     body.prepend(el);
+  }
+
+  // 清理表格 HTML，只保留表格相關標籤，防止 XSS
+  function sanitizeTableHtml(html) {
+    const ALLOWED_TAGS = new Set([
+      'TABLE', 'THEAD', 'TBODY', 'TFOOT', 'TR', 'TH', 'TD',
+      'CAPTION', 'COLGROUP', 'COL'
+    ]);
+    const ALLOWED_ATTRS = new Set(['colspan', 'rowspan']);
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    function clean(node) {
+      for (const child of [...node.childNodes]) {
+        if (child.nodeType === 1) {
+          if (!ALLOWED_TAGS.has(child.tagName)) {
+            child.remove();
+          } else {
+            for (const attr of [...child.attributes]) {
+              if (!ALLOWED_ATTRS.has(attr.name)) {
+                child.removeAttribute(attr.name);
+              }
+            }
+            clean(child);
+          }
+        }
+      }
+    }
+    clean(doc.body);
+    return doc.body.innerHTML;
   }
 
   // 去除程式碼圍欄
@@ -409,16 +442,57 @@
     };
   }
 
+  // HTML 表格轉 Markdown 表格
+  function htmlTableToMarkdown(html) {
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const tables = doc.querySelectorAll('table');
+    if (tables.length === 0) return html;
+    const results = [];
+    tables.forEach(table => {
+      const rows = [];
+      table.querySelectorAll('tr').forEach(tr => {
+        const cells = [];
+        tr.querySelectorAll('th, td').forEach(cell => {
+          cells.push(cell.textContent.trim().replace(/\|/g, '\\|'));
+        });
+        if (cells.length > 0) rows.push(cells);
+      });
+      if (rows.length === 0) return;
+      const colCount = Math.max(...rows.map(r => r.length));
+      const normalize = (row) => {
+        while (row.length < colCount) row.push('');
+        return row;
+      };
+      const mdLines = [];
+      mdLines.push('| ' + normalize(rows[0]).join(' | ') + ' |');
+      mdLines.push('| ' + normalize(rows[0]).map(() => '---').join(' | ') + ' |');
+      for (let i = 1; i < rows.length; i++) {
+        mdLines.push('| ' + normalize(rows[i]).join(' | ') + ' |');
+      }
+      results.push(mdLines.join('\n'));
+    });
+    return results.join('\n\n');
+  }
+
   // 根據 mode 產生複製按鈕配置
-  function getCopyButtons(mode, text) {
+  function getCopyButtons(mode, text, tables = null) {
     const copiedText = i18n ? i18n.t('result.copied') : '✓ 已複製！';
 
-    if (mode === 'table') {
-      const cleaned = stripCodeFences(text);
-      const tableLines = cleaned.trim().split('\n').filter(l => l.trim().startsWith('|'));
-      const htmlContent = tableLines.length >= 2 ? markdownTableToHtml(cleaned) : plainTextToHtml(cleaned);
+    if (mode === 'table' || (tables && tables.length > 0)) {
+      let htmlContent;
+      if (tables && tables.length > 0) {
+        htmlContent = tables.join('\n');
+      } else if (text && text.includes('<table')) {
+        htmlContent = text;
+      } else {
+        const cleaned = stripCodeFences(text);
+        const tableLines = cleaned.trim().split('\n').filter(l => l.trim().startsWith('|'));
+        htmlContent = tableLines.length >= 2 ? markdownTableToHtml(cleaned) : plainTextToHtml(cleaned);
+      }
+      // 如果 text 包含 HTML table，轉為 Markdown 格式供複製
+      const mdText = (text && text.includes('<table')) ? htmlTableToMarkdown(text) : text;
       return [
-        { label: i18n ? i18n.t('result.copyMarkdown') : '📋 複製 Markdown', text: text },
+        { label: i18n ? i18n.t('result.copyMarkdown') : '📋 複製 Markdown', text: mdText },
         { label: i18n ? i18n.t('result.copyHtml') : '📋 複製 HTML', text: htmlContent },
       ];
     }
@@ -438,7 +512,7 @@
     ];
   }
 
-  function addResult(text, isError = false, mode = 'ocr') {
+  function addResult(text, isError = false, mode = 'ocr', tables = null) {
     const loading = sidebar.querySelector("#glm-ocr-loading");
     if (loading) loading.remove();
 
@@ -454,15 +528,22 @@
     const errorLabel = isError ? `<span class="glm-error-label">${i18n ? i18n.t('result.errorLabel') : '辨識失敗'}</span>` : '';
 
     let displayContent;
-    if (!isError && mode === 'table') {
-      const cleaned = stripCodeFences(text);
-      const tableLines = cleaned.trim().split('\n').filter(l => l.trim().startsWith('|'));
-      if (tableLines.length >= 2) {
-        // 模型輸出了 Markdown 表格語法
-        displayContent = `<div class="glm-result-text glm-table-view">${markdownTableToHtml(cleaned)}</div>`;
+    // 判斷是否有表格需要渲染（僅限 table 模式或後端明確回傳 tables）
+    const hasApiTables = tables && tables.length > 0;
+    const hasHtmlTable = text && text.includes('<table');
+    if (!isError && (mode === 'table' || hasApiTables)) {
+      if (hasApiTables) {
+        displayContent = `<div class="glm-result-text glm-table-view">${sanitizeTableHtml(tables.join('\n'))}</div>`;
+      } else if (hasHtmlTable) {
+        displayContent = `<div class="glm-result-text glm-table-view">${sanitizeTableHtml(text)}</div>`;
       } else {
-        // 模型輸出純文字，以段落結構轉為表格
-        displayContent = `<div class="glm-result-text glm-table-view">${plainTextToHtml(cleaned)}</div>`;
+        const cleaned = stripCodeFences(text);
+        const tableLines = cleaned.trim().split('\n').filter(l => l.trim().startsWith('|'));
+        if (tableLines.length >= 2) {
+          displayContent = `<div class="glm-result-text glm-table-view">${markdownTableToHtml(cleaned)}</div>`;
+        } else {
+          displayContent = `<div class="glm-result-text glm-table-view">${plainTextToHtml(cleaned)}</div>`;
+        }
       }
     } else {
       displayContent = `<p class="glm-result-text">${escapeHtml(text)}</p>`;
@@ -483,7 +564,7 @@
     const buttonsContainer = card.querySelector('.glm-copy-buttons');
     const buttons = isError
       ? [{ label: i18n ? i18n.t('result.copyButton') : '📋 複製', text: text }]
-      : getCopyButtons(mode, text);
+      : getCopyButtons(mode, text, tables);
 
     buttons.forEach(({ label, text: copyText }) => {
       const btn = document.createElement('button');
@@ -521,14 +602,15 @@
     tooltip.className = "glm-copy-tooltip";
     tooltip.innerHTML = `
       <div class="glm-copy-tooltip-header">${escapeHtml(headerText)}</div>
-      <textarea readonly class="glm-copy-tooltip-textarea">${escapeHtml(text)}</textarea>
+      <textarea readonly class="glm-copy-tooltip-textarea"></textarea>
       <div class="glm-copy-tooltip-hint">${escapeHtml(hintText)}</div>
     `;
 
     btnElement.parentElement.appendChild(tooltip);
 
-    // 自動選中文字區域
+    // 用 .value 設定文字，避免 innerHTML 雙重編碼問題
     const textarea = tooltip.querySelector(".glm-copy-tooltip-textarea");
+    textarea.value = text;
     textarea.select();
     textarea.focus();
 

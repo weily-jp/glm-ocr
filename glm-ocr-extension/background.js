@@ -57,7 +57,17 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     })
-      .then((res) => res.ok ? res.json() : res.json().then((d) => Promise.reject(new Error(d.error || `HTTP ${res.status}`))))
+      .then((res) => {
+        if (res.ok) return res.json();
+        return res.text().then((text) => {
+          try {
+            const d = JSON.parse(text);
+            return Promise.reject(new Error(d.error || `HTTP ${res.status}`));
+          } catch {
+            return Promise.reject(new Error(`HTTP ${res.status}: ${text.substring(0, 100)}`));
+          }
+        });
+      })
       .then((data) => sendResponse({ ok: true, data }))
       .catch((err) => sendResponse({ ok: false, error: err.message }));
     return true;
